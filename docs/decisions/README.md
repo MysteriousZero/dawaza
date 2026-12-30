@@ -24,7 +24,7 @@ Each ADR explicitly states its **Scope**:
 # ADR-XXXX: Title
 
 - **Status:** Proposed | Accepted | Superseded
-- **Scope:** Cross-Repository | Frontend
+- **Scope:** Cross-Repository | Frontend | Backend (Separate Repo)
 - **Date:** YYYY-MM-DD
 
 ## Context
