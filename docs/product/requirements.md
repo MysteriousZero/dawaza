@@ -61,11 +61,11 @@
 
 Under the **Drugs and Cosmetics Act, 1940** and **Drugs and Cosmetics Rules, 1945** (enforced by **CDSCO** and State Drug Control Departments):
 
-1. **Brick-and-Mortar License Backing:** Draft E-Pharmacy Rules (G.S.R. 817(E), 2018) are not yet enacted as standalone final law; offline retail rules apply to online orders. Every fulfilling retail pharmacy must hold valid **Form 20** (general allopathic retail) and/or **Form 21** (Schedules C and C(1) retail) licenses—distinct from wholesale licenses—and operate under a **Registered Pharmacist** (Pharmacy Act, 1948).
+1. **Brick-and-Mortar License Backing:** Draft E-Pharmacy Rules (G.S.R. 817(E), 2018) are not yet enacted as standalone final law; offline retail rules apply to online orders. Every fulfilling retail pharmacy must hold the **applicable Form 20 / Form 21 retail drug licences**—distinct from wholesale licences—and operate under a **Registered Pharmacist** (Pharmacy Act, 1948).
 2. **Schedule Controls:**
    - **Schedule H:** Prescription from a Registered Medical Practitioner (RMP) required; `Rx` warning applies.
    - **Schedule H1:** Prescription required plus a separate dispensing register (patient name/address, prescriber, drug, quantity) retained for **3 years**.
-   - **Schedule X:** Stricter narcotic/psychotropic controls, separate retail license, duplicate prescription retained for **2 years** (_recommended MVP default: exclude Schedule X from online ordering pending legal review_).
+   - **Schedule X:** Strictly regulated schedule under the Drugs and Cosmetics Rules, 1945 (distinct from separate NDPS Act narcotic/psychotropic classifications), requiring a separate retail licence and duplicate prescription retention for **2 years** (_recommended MVP default: exclude Schedule X from online ordering pending legal review_).
 3. **Advertising Restrictions:** Under the **Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954** and D&C Rules, platforms must not advertise or promote prescription-only (`Schedule H/H1/X`) medicines.
 4. **Data Privacy (DPDP Act, 2023):** Prescriptions and medical records constitute personal data requiring granular consent, purpose limitation (e.g., masking prescription images from delivery riders), security safeguards (encryption + RBAC), breach notification, and statutory retention alignment, subject to notified DPDP Rules and legal counsel sign-off.
 
