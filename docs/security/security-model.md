@@ -9,11 +9,11 @@
 
 ## 2. Backend Security & Auth _(Reference — Separate Backend Repository)_
 
-> **Repository Scope:** Authentication issuance, RBAC enforcement, tenant-scoped queries, prescription object-storage access control, and audit logging are implemented and owned by the **separate Java + Spring Boot backend repository (name TBD)**.
+> **Repository Scope:** Authentication issuance, RBAC enforcement, tenant-scoped queries, prescription object-storage access control, and audit logging are implemented and owned by the **separate Java + Spring Boot backend repository (`MysteriousZero/dawaza-backend`)**.
 
-### Recommended Cross-Repo Auth & Access Defaults (Pending Confirmation)
+### Confirmed Cross-Repo Auth & Access Contract
 
-- **Authentication:** Short-lived JWT access tokens + refresh tokens, delivered via **HTTP-only, Secure, SameSite=Lax cookies** for SvelteKit web sessions and **Bearer headers** for the future Android client.
+- **Authentication Transport:** Short-lived JWT access tokens + refresh tokens, delivered via **HTTP-only, Secure, SameSite=Lax cookies** (with `CookieCsrfTokenRepository` / `X-XSRF-TOKEN` CSRF protection on unsafe methods) for SvelteKit web sessions (`credentials: 'include'`) and **Bearer headers** (`Authorization: Bearer <jwt>`) for the future Android client.
 - **RBAC Roles:** `CUSTOMER`, `PHARMACY_OWNER` (scoped to assigned `pharmacy_id`), `PHARMACIST` (scoped to assigned `pharmacy_id`), `PLATFORM_ADMIN`.
 - **Prescription & PII Protection (DPDP Act, 2023):**
   - Store prescription images in a private object-storage bucket; serve only via short-lived pre-signed URLs to authorized `CUSTOMER` or assigned `PHARMACIST`.

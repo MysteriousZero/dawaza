@@ -1,4 +1,5 @@
-export type UserRole = 'CUSTOMER' | 'PHARMACY_OWNER' | 'PLATFORM_ADMIN';
+export type UserRole =
+	'CUSTOMER' | 'PHARMACY_OWNER' | 'PHARMACIST' | 'PLATFORM_ADMIN';
 
 export interface AuthUser {
 	id: string;
