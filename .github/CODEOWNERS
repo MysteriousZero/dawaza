@@ -1,0 +1,7 @@
+# Default code owners for Dawaza
+* @SamsterZero
+
+# Architecture & CI/CD
+/.github/ @SamsterZero
+/src/lib/api/ @SamsterZero
+/src/lib/domains/storefront/ @SamsterZero

@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "../lib/styles/tokens.css";
+
+@theme {
+	--font-sans: var(--font-sans);
+	--color-brand-50: var(--color-brand-50);
+	--color-brand-100: var(--color-brand-100);
+	--color-brand-200: var(--color-brand-200);
+	--color-brand-500: var(--color-brand-500);
+	--color-brand-600: var(--color-brand-600);
+	--color-brand-700: var(--color-brand-700);
+	--color-brand-800: var(--color-brand-800);
+	--color-brand-900: var(--color-brand-900);
+}
+
+@layer base {
+	html {
+		font-family: var(--font-sans);
+		background-color: var(--color-surface-canvas);
+		color: var(--color-text-primary);
+		-webkit-font-smoothing: antialiased;
+	}
+}
