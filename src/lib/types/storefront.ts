@@ -101,6 +101,37 @@ export type StorefrontSection =
 			hours: string;
 	  };
 
+export interface StorefrontNavLink {
+	label: string;
+	href: string;
+}
+
+export interface StorefrontBranding {
+	preset: StorefrontThemePreset;
+	accentHex?: string | null;
+	navLinks: StorefrontNavLink[];
+}
+
+export interface StorefrontRegulatory {
+	licenseNumber: string;
+	licensingAuthority: string;
+	supervisingPharmacist: string;
+	address: string;
+	operatingHours: string;
+}
+
+export interface StorefrontIdentity {
+	pharmacyId: string;
+	slug: string;
+	displayName: string;
+	tagline: string;
+	logoUrl?: string | null;
+	status: 'ACTIVE' | 'INACTIVE' | 'SUSPENDED';
+	isVerified: boolean;
+	branding: StorefrontBranding;
+	regulatory: StorefrontRegulatory;
+}
+
 export interface StorefrontConfig {
 	pharmacy: PharmacyIdentity;
 	disclosures: RegulatoryDisclosure;
