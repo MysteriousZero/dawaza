@@ -57,17 +57,17 @@
 
 ## 3. Indian Pharmacy Regulations & Compliance
 
-### Verified Statutory Baseline
+### Initial Regulatory Baseline (Subject to Legal Review)
 
 Under the **Drugs and Cosmetics Act, 1940** and **Drugs and Cosmetics Rules, 1945** (enforced by **CDSCO** and State Drug Control Departments):
 
-1. **Brick-and-Mortar License Backing:** Draft E-Pharmacy Rules (G.S.R. 817(E), 2018) are not yet enacted as standalone final law; offline retail rules apply equally online. Every fulfilling pharmacy must hold valid **Form 20** (general allopathic) and/or **Form 21** (Schedules C/C1 biologicals) licenses and operate under a **Registered Pharmacist** (Pharmacy Act, 1948).
+1. **Brick-and-Mortar License Backing:** Draft E-Pharmacy Rules (G.S.R. 817(E), 2018) are not yet enacted as standalone final law; offline retail rules apply to online orders. Every fulfilling retail pharmacy must hold valid **Form 20** (general allopathic retail) and/or **Form 21** (Schedules C and C(1) retail) licenses—distinct from wholesale licenses—and operate under a **Registered Pharmacist** (Pharmacy Act, 1948).
 2. **Schedule Controls:**
    - **Schedule H:** Prescription from a Registered Medical Practitioner (RMP) required; `Rx` warning applies.
-   - **Schedule H1:** Prescription required plus a dedicated dispensing register (patient name/address, prescriber, drug, quantity) retained for **at least 3 years**.
-   - **Schedule X:** Stricter narcotic/psychotropic controls, separate license, duplicate prescription retained for **2 years** (_recommended MVP default: exclude Schedule X from online ordering_).
-3. **Advertising Restrictions:** Under the **Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954** and D&C Rules, platforms must not run promotional discounts or advertisements on prescription-only (`Schedule H/H1/X`) medicines.
-4. **Data Privacy (DPDP Act, 2023):** Prescriptions and medical records are personal data requiring explicit, granular consent, purpose limitation (e.g., delivery riders must not see unmasked prescription images), security safeguards (encryption + RBAC), breach reporting to the Data Protection Board, and statutory retention alignment.
+   - **Schedule H1:** Prescription required plus a separate dispensing register (patient name/address, prescriber, drug, quantity) retained for **3 years**.
+   - **Schedule X:** Stricter narcotic/psychotropic controls, separate retail license, duplicate prescription retained for **2 years** (_recommended MVP default: exclude Schedule X from online ordering pending legal review_).
+3. **Advertising Restrictions:** Under the **Drugs and Magic Remedies (Objectionable Advertisements) Act, 1954** and D&C Rules, platforms must not advertise or promote prescription-only (`Schedule H/H1/X`) medicines.
+4. **Data Privacy (DPDP Act, 2023):** Prescriptions and medical records constitute personal data requiring granular consent, purpose limitation (e.g., masking prescription images from delivery riders), security safeguards (encryption + RBAC), breach notification, and statutory retention alignment, subject to notified DPDP Rules and legal counsel sign-off.
 
 ### Items Requiring Legal Validation (Pending)
 

@@ -3,7 +3,7 @@
 name: Feature request
 about: Suggest an improvement or new capability for Dawaza
 title: '[Feature] '
-labels: enhancement
+labels: feature
 ---
 
 ## Problem or goal

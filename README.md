@@ -42,10 +42,10 @@ cp .env.example .env
 # Start local development server
 bun run dev
 
-# Format code with Prettier
+# Format code with Biome
 bun run format
 
-# Check formatting and ESLint rules
+# Check formatting and lint rules with Biome
 bun run lint
 
 # Run SvelteKit sync + TypeScript/Svelte typechecking
