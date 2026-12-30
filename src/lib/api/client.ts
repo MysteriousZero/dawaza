@@ -7,6 +7,44 @@ export interface ApiRequestOptions extends Omit<RequestInit, 'body'> {
 	timeoutMs?: number;
 }
 
+const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
+
+function readCookie(name: string): string | undefined {
+	if (typeof document === 'undefined' || !document.cookie) {
+		return undefined;
+	}
+	const prefix = `${name}=`;
+	for (const part of document.cookie.split(';')) {
+		const trimmed = part.trim();
+		if (trimmed.startsWith(prefix)) {
+			return decodeURIComponent(trimmed.slice(prefix.length));
+		}
+	}
+	return undefined;
+}
+
+function isJsonContentType(contentType: string): boolean {
+	const mediaType = contentType.split(';', 1)[0]?.trim().toLowerCase() ?? '';
+	return mediaType === 'application/json' || mediaType.endsWith('+json');
+}
+
+function extractErrorField(
+	payload: unknown,
+	keys: readonly string[]
+): string | undefined {
+	if (typeof payload !== 'object' || payload === null) {
+		return undefined;
+	}
+	const record = payload as Record<string, unknown>;
+	for (const key of keys) {
+		const value = record[key];
+		if (typeof value === 'string' && value.trim().length > 0) {
+			return value;
+		}
+	}
+	return undefined;
+}
+
 export async function apiRequest<T>(
 	path: string,
 	options: ApiRequestOptions = {}
@@ -16,9 +54,11 @@ export async function apiRequest<T>(
 		fetchFn = fetch,
 		timeoutMs = 10_000,
 		headers: customHeaders,
+		credentials = 'include',
 		...init
 	} = options;
 
+	const method = (init.method ?? 'GET').toUpperCase();
 	const normalizedPath = path.startsWith('/') ? path : `/${path}`;
 	const url = `${getApiBaseUrl()}${normalizedPath}`;
 
@@ -27,7 +67,13 @@ export async function apiRequest<T>(
 		headers.set('Content-Type', 'application/json');
 	}
 	if (!headers.has('Accept')) {
-		headers.set('Accept', 'application/json');
+		headers.set('Accept', 'application/json, application/problem+json');
+	}
+	if (UNSAFE_METHODS.has(method) && !headers.has('X-XSRF-TOKEN')) {
+		const xsrfToken = readCookie('XSRF-TOKEN');
+		if (xsrfToken) {
+			headers.set('X-XSRF-TOKEN', xsrfToken);
+		}
 	}
 
 	const controller = new AbortController();
@@ -36,33 +82,24 @@ export async function apiRequest<T>(
 	try {
 		const response = await fetchFn(url, {
 			...init,
+			method,
+			credentials,
 			headers,
 			body: body !== undefined ? JSON.stringify(body) : undefined,
 			signal: init.signal ?? controller.signal
 		});
 
 		const contentType = response.headers.get('content-type') ?? '';
-		const isJson = contentType.includes('application/json');
-		const payload: unknown = isJson
+		const payload: unknown = isJsonContentType(contentType)
 			? await response.json()
 			: await response.text();
 
 		if (!response.ok) {
 			const message =
-				typeof payload === 'object' &&
-				payload !== null &&
-				'message' in payload &&
-				typeof payload.message === 'string'
-					? payload.message
-					: `Request failed with status ${response.status}`;
+				extractErrorField(payload, ['detail', 'message', 'title']) ??
+				`Request failed with status ${response.status}`;
 
-			const code =
-				typeof payload === 'object' &&
-				payload !== null &&
-				'code' in payload &&
-				typeof payload.code === 'string'
-					? payload.code
-					: 'HTTP_ERROR';
+			const code = extractErrorField(payload, ['code', 'type']) ?? 'HTTP_ERROR';
 
 			throw new ApiError(message, response.status, code, payload);
 		}

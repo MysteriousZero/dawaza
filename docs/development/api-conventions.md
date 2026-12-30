@@ -10,19 +10,18 @@ All REST endpoints are served by the Spring Boot backend under `/api/v1` and con
 - **Pagination:** Offset pagination (`?page=0&size=20`) for admin/portal tables; cursor pagination option later for high-volume feeds.
 - **Idempotency:** `Idempotency-Key` header required on order creation and payment initiation endpoints.
 
-## Error Handling (RFC 7807 `ProblemDetail`)
+## Error Handling (RFC 9457 / RFC 7807 `ProblemDetail`)
 
-Spring Boot 3+ supports **RFC 7807** natively via `ProblemDetail`:
+Spring Boot supports **RFC 9457** (`application/problem+json`) natively via `ProblemDetail`:
 
 ```json
 {
-	"type": "https://dawaza.in/errors/pharmacy-not-found",
+	"type": "urn:dawaza:problem:pharmacy-not-found",
 	"title": "Pharmacy Not Found",
 	"status": 404,
 	"detail": "No active pharmacy storefront exists for slug 'unknown-pharmacy'.",
-	"code": "PHARMACY_NOT_FOUND",
 	"timestamp": "2026-12-30T15:30:00Z"
 }
 ```
 
-The frontend `apiRequest` client (`src/lib/api/client.ts`) normalizes error responses into `ApiError` (`src/lib/api/errors.ts`).
+The frontend `apiRequest` client (`src/lib/api/client.ts`) parses both `application/json` and `application/problem+json` responses, sends `credentials: 'include'` plus `X-XSRF-TOKEN` on unsafe HTTP methods, and normalizes error responses into `ApiError` (`src/lib/api/errors.ts`).
