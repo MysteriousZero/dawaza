@@ -88,3 +88,38 @@ export function resolveStorefrontThemeStyle(
 		`--storefront-accent-foreground: ${palette.foreground}`
 	].join('; ');
 }
+
+const SAFE_NAV_HREF_RE =
+	/^(#[a-zA-Z0-9_-]+|\/pharmacy\/[a-z0-9-]+(?:\/[a-zA-Z0-9/_-]*)?)$/;
+
+export function isSafeImageUrl(
+	value: string | null | undefined
+): value is string {
+	if (typeof value !== 'string' || value.trim().length === 0) {
+		return false;
+	}
+	try {
+		const parsed = new URL(value.trim());
+		return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+	} catch {
+		return false;
+	}
+}
+
+export function isSafeStorefrontHref(href: string): boolean {
+	return SAFE_NAV_HREF_RE.test(href.trim());
+}
+
+export function getPharmacyMonogram(name: string): string {
+	const words = name
+		.trim()
+		.split(/\s+/)
+		.filter((word) => word.length > 0);
+	if (words.length === 0) {
+		return 'RX';
+	}
+	if (words.length === 1) {
+		return words[0].slice(0, 2).toUpperCase();
+	}
+	return `${words[0][0]}${words[1][0]}`.toUpperCase();
+}
